@@ -2,12 +2,14 @@
 
 The fundamental building block of a JarSpec Specification is a statement about the behaviour of your application, together with an automated test for that behaviour. These building blocks may be grouped into larger units of behaviour. The structure is flexible, but may look something like the following:
 
-* Major unit
- * Statement
- * Statement
- * Minor Unit
-   * Statement
-    * Statement
+* Major unit of behaviour
+  * Statement of behaviour
+  * Statement of behaviour
+  * Minor unit of behaviour
+    * Statement of behaviour
+  * Minor unit of behaviour
+    * Statement of behaviour
+    * Statement of behaviour
 
 ## Implementation
 
@@ -26,7 +28,7 @@ public class DocumentationSpec implements Specification {
 }
 ```
 
-The Specification interface requires you to implement a `root()` method that returns the parent node of the whole specification. This should be a description of the unit of behaviour covered by your Specification:
+The Specification interface requires you to implement a `root()` method that returns the parent node of the whole specification (i.e. the top-level bullet point in the outline above). This should be a description of the unit of behaviour covered by your Specification:
 
 ```java
     ...
@@ -63,3 +65,7 @@ The `by` call is optional for units containing a single child. Also, units may c
 ```
 
 For details of the `describe` and `it` methods, see the [API Docs for the Specification interface](http://hgc.io/jarspec/apidocs/index.html)
+
+### Mixins
+
+Mixins may provide additional convenience methods for writing statements that represent common patterns of behaviour. See the [ExceptionSpec fixture](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/ExceptionSpec.java) for an example.
