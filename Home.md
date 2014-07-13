@@ -1,1 +1,10 @@
-See [the project readme](https://github.com/hgcummings/jarspec/blob/master/README.md) for a quick introduction, [Implementing Specifications](Implementing-Specifications) for a more detailed explanation, [the API Docs](http://hgc.io/jarspec/apidocs/index.html) for class and method documentation, and the [project's own tests](https://github.com/hgcummings/jarspec/tree/master/src/test/java/io/hgc/jarspec) for examples.
+* [Brief introduction (project readme)](https://github.com/hgcummings/jarspec/blob/master/README.md)
+* [Implementing Specifications](Implementing-Specifications)
+  * [Concept](Implementing-Specifications#concept)
+  * [Implementation](Implementing-Specifications#implementation)
+    * [Mixins](Implementing-Specifications#mixins)
+* [Sequence of Execution](Sequence-of-Execution)
+  * [Implications](Sequence-of-Execution#implications)
+    * [Error behaviour](Sequence-of-Execution#error-behaviour)
+    * [Test Isolation](Sequence-of-Execution#test-isolation)
+* [API Docs](http://hgc.io/jarspec/apidocs/index.html)
