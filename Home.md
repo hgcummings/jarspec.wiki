@@ -1,1 +1,1 @@
-See [the project readme](https://github.com/hgcummings/jarspec/blob/master/README.md) for a quick introduction and [the API Docs](http://hgc.io/jarspec/apidocs/index.html) for detailed method documentation.
+See [the project readme](https://github.com/hgcummings/jarspec/blob/master/README.md) for a quick introduction and [the API Docs](http://hgc.io/jarspec/apidocs/index.html) for detailed method documentation, and the [project's own tests](https://github.com/hgcummings/jarspec/tree/master/src/test/java/io/hgc/jarspec) for examples.
