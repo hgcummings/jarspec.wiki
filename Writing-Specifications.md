@@ -1,6 +1,6 @@
 ## Concept
 
-The fundamental building block of a Specification is a statement about the behaviour of you application together with an automated test for that behaviour. These building blocks may be grouped into larger units of behaviour.
+The fundamental building block of a Specification is a statement about the behaviour of your application together with an automated test for that behaviour. These building blocks may be grouped into larger units of behaviour.
 
 ## Implementation
 
