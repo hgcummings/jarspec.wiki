@@ -1,0 +1,1 @@
+See [the project readme](https://github.com/hgcummings/jarspec/blob/master/README.md) for a quick introduction and [the API Docs](http://hgc.io/jarspec/apidocs/index.html) for detailed method documentation.
