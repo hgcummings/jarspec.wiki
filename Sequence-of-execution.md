@@ -1,0 +1,82 @@
+JarSpec's sequence of execution is a little different to some other unit test frameworks. It runs under JUnit, so follows the same model insofar as each class is executed independently. However, within a single class (a Specification in the case of JarSpec), the execution order is quite different.
+
+For the sake of comparison, consider the following JUnit class:
+
+```java
+public class JUnitTest {
+    public JUnitTest() { System.out.println("  constructor"); }
+
+    @BeforeClass public static void beforeClass() { System.out.println("beforeClass"); }
+    @Before public void before() { System.out.println("  before"); }
+    @Test public void test1() { System.out.println("    test1"); }
+    @Test public void test2() { System.out.println("    test2"); }
+    @After public void after() { System.out.println("  after"); }
+    @AfterClass public static void afterClass() { System.out.println("afterClass"); }
+}
+```
+
+The above class produces the following output:
+
+```
+beforeClass
+  constructor
+  before
+    test1
+  after
+  constructor
+  before
+    test2
+  after
+afterClass
+```
+
+Now consider the following JarSpec Specification:
+
+```java
+@RunWith(JarSpecJUnitRunner.class)
+public class JarSpecSpec implements Specification {
+    public JarSpecSpec() { System.out.println("constructor"); }
+
+    @Override
+    public SpecificationNode root() {
+        System.out.println("root");
+        return describe("Major unit", () -> {
+            System.out.println("Major unit");
+            return by(
+                it("Top-level statement", () -> System.out.println("Top-level statement")),
+                describe("Minor unit", () -> {
+                    System.out.println("Minor unit");
+                    return it("Nested statement", () -> System.out.println("Nested statement"));
+                })
+            );
+        });
+    }
+}
+```
+
+The above class produces the following output:
+
+```
+constructor
+root
+Major unit
+Minor unit
+Top-level statement
+Nested statement
+```
+
+The constructor (and `root` method) are only invoked once, then all the `describe` blocks are invoked, and finally all of the statement tests.
+
+## Implications
+
+### Error behaviour
+
+Errors generally only affect their immediate scope, including its children: If the test for an individual statement throws an exception, then that statement is reported as a failing test. If an exception is thrown within a describe block but outside of a statement test, then a single failure is reported for the whole unit, and the tests within that unit will not run, but other units in the same specification will run as normal. If the class constructor or root method throws an exception, then the entire class is marked as a failure (as with JUnit).
+
+The only issue is that, since JarSpec tests are created dynamically (via a call to `it`) rather than statically (by declaring a test method), then there will be no failure recorded for tests that were never reached due to errors in their containing unit.
+
+### Test Isolation
+
+Since the class is not recreated for each test, then member fields are shared between all tests in the class. Furthermore, any local variables declared in the `root()` implementation or in any describe blocks are available to all tests that they contain. The compiler will ensure that such variables cannot be redefined by tests, since variables captured by lambda scopes must be treated as final. However, if these variables contain objects that are themselves mutable, then it's possible for tests to interfere with one another.
+
+To avoid any unexpected side-effects between tests, it is best to design objects to be immutable, or at least severely limit the scope of mutable objects. Fortunately, these are good rules for software development in general, not just for working with JarSpec!
