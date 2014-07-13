@@ -1,0 +1,58 @@
+## Concept
+
+The fundamental building block of a Specification is a statement about the behaviour of you application together with an automated test for that behaviour. These building blocks may be grouped into larger units of behaviour.
+
+## Implementation
+
+Specifications must implement the `io.hgc.jarspec.Specification` interface and be annotated to run with the `io.hgc.jarspec.JarSpecJUnitRunner`:
+
+```java
+package io.hgc.jarspec.examples;
+
+import io.hgc.jarspec.JarSpecJUnitRunner;
+import io.hgc.jarspec.Specification;
+import org.junit.runner.RunWith;
+
+@RunWith(JarSpecJUnitRunner.class)
+public class DocumentationSpec implements Specification {
+    ...
+}
+```
+
+The Specification interface requires you to implement a `root()` method that returns the parent node of the whole specification. This should be a description of the unit of behaviour covered by your Specification:
+
+```java
+    ...
+    @Override
+    public SpecificationNode root() {
+        return describe("Documentation example", ...);
+    }
+    ...
+```
+
+This node may contain one or more statements:
+
+```java
+    ...
+        return describe("Documentation example", () -> by(
+            it("Should demonstrate Statement nodes", () -> assertTrue(true)),
+            it("Should demonstrate multiple Statement nodes", () -> assertTrue(true))
+        ));
+    ...
+```
+
+The `by` call is optional for units containing a single child. Also, units may contain a mix of statements and other nested units:
+
+```java
+    ...
+        return describe("Documentation example", () -> by(
+            it("Should demonstrate Statement nodes", () -> assertTrue(true)),
+            it("Should demonstrate multiple Statement nodes", () -> assertTrue(true)),
+            describe("nested unit", () ->
+                it("Should demonstrate single-statement case", () -> assertTrue(true))
+            )
+        ));
+    ...
+```
+
+For details of the `describe` and `it` methods, see the [API Docs for the Specification interface](http://hgc.io/jarspec/apidocs/index.html)
