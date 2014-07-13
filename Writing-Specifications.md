@@ -11,7 +11,7 @@ The fundamental building block of a JarSpec Specification is a statement about t
     * Statement of behaviour
     * Statement of behaviour
 
-A 'unit of behaviour' may correspond to a class or object, or method, but it doesn't have to directly correspond to any of these. You are free to structure your Specifications in whichever way allows you to communicate most clearly.
+A 'unit of behaviour' may correspond to a class, or package, or method, but it doesn't have to directly correspond to any of these components of the static model visible in your code. You may, for example, wish to consider a certain set of interactions between objects at runtime to constitute a unit of behaviour. You are free to structure your Specifications in whichever way allows you to communicate most clearly.
 
 ## Implementation
 
