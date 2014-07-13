@@ -3,6 +3,7 @@ Tests are a very important communication tool and I wanted a test framework that
 Two key features of RSpec's syntax make it possible to write much more descriptive tests with richer contextual information:
 * Test names are strings and don't have to be valid Java method names
 * Tests can have a nested structure rather than being a flat list of methods
+
 I wanted to have the same benefits when writing tests on Java projects.
 
 ## Scope
