@@ -11,6 +11,8 @@ The fundamental building block of a JarSpec Specification is a statement about t
     * Statement of behaviour
     * Statement of behaviour
 
+A 'unit of behaviour' may correspond to a class or object, or method, but it doesn't have to directly correspond to any of these. You are free to structure your Specifications in whichever way allows you to communicate most clearly.
+
 ## Implementation
 
 Specifications must implement the `io.hgc.jarspec.Specification` interface and be annotated to run with the `io.hgc.jarspec.JarSpecJUnitRunner`:
