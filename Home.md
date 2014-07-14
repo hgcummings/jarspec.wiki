@@ -1,4 +1,4 @@
-* [Brief introduction (README)](https://github.com/hgcummings/jarspec/blob/master/README.md)
+* [Brief Introduction (README)](https://github.com/hgcummings/jarspec/blob/master/README.md)
 * [Implementing Specifications](Implementing-Specifications)
   * [Concept](Implementing-Specifications#concept)
   * [Implementation](Implementing-Specifications#implementation)
