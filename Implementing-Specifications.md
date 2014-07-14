@@ -66,7 +66,7 @@ The `by` call is optional for units containing a single child. Also, units may c
     ...
 ```
 
-For details of the `describe` and `it` methods, see the [API Docs for the Specification interface](http://hgc.io/jarspec/apidocs/index.html)
+For details of the `describe` and `it` methods, see the [API Docs for the Specification interface](http://hgc.io/jarspec/apidocs/io/hgc/jarspec/Specification.html)
 
 ### Mixins
 
