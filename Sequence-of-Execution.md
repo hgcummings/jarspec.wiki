@@ -1,4 +1,14 @@
-JarSpec's sequence of execution is a little different to some other unit test frameworks. It runs under JUnit, so follows the same model insofar as each class is executed independently. However, within a single class (a Specification in the case of JarSpec), the execution order is quite different.
+Tests in JarSpec are created dynamically (via a call to `it`) rather than statically (by declaring a test method). This results in its sequence of execution being a little different to most other unit test frameworks for statically-typed languages like Java.
+
+For each Specification, JarSpec's runner carries out the following steps:
+* Instantiate the spec class
+* Call the `root` method on the spec class
+  * This will recursively call all of the `describe` blocks, in order to build the whole spec
+* Execute each test from the spec in turn
+
+## Comparison with JUnit
+
+JarSpec runs under JUnit, so follows the same model insofar as each class is executed independently. However, within a single class (a Specification in the case of JarSpec), the execution order is quite different.
 
 For the sake of comparison, consider the following JUnit class:
 
@@ -73,7 +83,7 @@ The constructor (and `root` method) are only invoked once, then all the `describ
 
 Errors generally only affect their immediate scope, including its children: If the test for an individual statement throws an exception, then that statement is reported as a failing test. If an exception is thrown within a describe block but outside of a statement test, then a single failure is reported for the whole unit, and the tests within that unit will not run, but other units in the same specification will run as normal. If the class constructor or root method throws an exception, then the entire class is marked as a failure (as with JUnit).
 
-The only issue is that, since JarSpec tests are created dynamically (via a call to `it`) rather than statically (by declaring a test method), then there will be no failure recorded for tests that were never reached due to errors in their containing unit.
+The only issue is that, since JarSpec tests are created dynamically, there will be no failure recorded for tests that were never reached due to errors in their containing unit.
 
 ### Test Isolation
 
