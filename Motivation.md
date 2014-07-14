@@ -12,7 +12,7 @@ The intent is to keep this library very small. It relies on JUnit for execution 
 
 ## Alternatives
 
-There are frameworks for other JVM languages that support this kind of syntax. RSpec itself of course could be used on the JVM thanks to JRuby, and [ScalaTest also supports this through its FunSpec class](http://doc.scalatest.org/2.2.0/#org.scalatest.FunSpec). I don't like to introduce extra languages to a project without good reason though, and I thought Java 8 should be up to the task on its own.
+There are frameworks for other JVM languages that support this kind of syntax. RSpec itself of course could be used on the JVM thanks to JRuby, [ScalaTest also supports this through its FunSpec class](http://doc.scalatest.org/2.2.0/#org.scalatest.FunSpec), and [Spek (Kotlin)](https://jetbrains.github.io/spek/) follows a similar philosophy. I don't like to introduce extra languages to a project without good reason though, and I thought Java 8 should be up to the task on its own.
 
 It is possible to write nested test classes with JUnit, for example using [junit-nested](https://github.com/avh4/junit-nested) or the experimental [Enclosed runner](http://junit-team.github.io/junit/javadoc/4.10/org/junit/experimental/runners/Enclosed.html). This provides some of the benefits found in RSpec, but not all.
 
