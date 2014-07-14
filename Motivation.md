@@ -1,7 +1,7 @@
 Tests are a very important communication tool and I want to write tests in a way that allows me to communicate as clearly as possible. I've found the RSpec style of testing (also found in the JavaScript test frameworks [Jasmine](http://jasmine.github.io/2.0/introduction.html) and [Mocha](http://visionmedia.github.io/mocha/)) to be particularly flexible and expressive.
 
-Two key features of RSpec's syntax make it possible to write much more descriptive tests with richer contextual information:
-* Test names are strings and don't have to be valid Java method names
+Two key features of this syntax make it possible to write much more descriptive tests with richer contextual information:
+* Test names are strings and don't have to be valid method/function names
 * Tests can have a nested structure rather than being a flat list of methods
 
 I wanted to have the same benefits when writing tests on Java projects.
