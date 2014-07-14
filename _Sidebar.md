@@ -6,6 +6,7 @@
   * [Scope](Motivation#scope)
   * [Alternatives](Motivation#alternatives)
 * [Sequence of Execution](Sequence-of-Execution)
+  * [Comparison with JUnit](Sequence-of-Execution#comparison-with-junit)
   * [Implications](Sequence-of-Execution#implications)
     * [Error behaviour](Sequence-of-Execution#error-behaviour)
     * [Test Isolation](Sequence-of-Execution#test-isolation)
