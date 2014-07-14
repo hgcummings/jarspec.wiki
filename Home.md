@@ -1,4 +1,4 @@
-* [Brief introduction (project README)](https://github.com/hgcummings/jarspec/blob/master/README.md)
+* [Brief introduction (README)](https://github.com/hgcummings/jarspec/blob/master/README.md)
 * [Implementing Specifications](Implementing-Specifications)
   * [Concept](Implementing-Specifications#concept)
   * [Implementation](Implementing-Specifications#implementation)
@@ -11,4 +11,4 @@
   * [Implications](Sequence-of-Execution#implications)
     * [Error behaviour](Sequence-of-Execution#error-behaviour)
     * [Test Isolation](Sequence-of-Execution#test-isolation)
-* [API Documentation](http://hgc.io/jarspec/apidocs/index.html) (Javadoc)
+* [API Documentation (Javadoc)](http://hgc.io/jarspec/apidocs/index.html)
