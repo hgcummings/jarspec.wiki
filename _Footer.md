@@ -1,1 +1,1 @@
-[Project README](https://github.com/hgcummings/jarspec/blob/master/README.md) | [Wiki home](Home) | [API Docs (JavaDoc)](http://hgc.io/jarspec/apidocs/index.html)
+[Project README](https://github.com/hgcummings/jarspec/blob/master/README.md) | [Wiki home](Home) | [API Docs (JavaDoc)](http://hgc.io/jarspec/0.1.0/apidocs/index.html)
