@@ -1,6 +1,6 @@
 Assuming you're working against `x.y.0-SNAPSHOT`
 
-* Commit and push master as normal
+* Make sure your working directory is clean and you are up-to-date with origin
 * Verify that the build is passing on the CI server
 * Update working version to release version:
   * Change POM version from `x.y.0-SNAPSHOT` to `x.y.0`
