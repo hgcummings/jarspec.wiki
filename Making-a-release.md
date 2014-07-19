@@ -18,6 +18,6 @@ Assuming you're working against `x.y.0-SNAPSHOT`
   * `git push origin --tags`
 * Update working version
   * Change POM version from `x.y.0` to `x.(y+1).0-SNAPSHOT`
-  * Change `JARSPEC_VERSION` env variable in `.travis.yml` from `x.y.0` to `x.(y+1).0-SNAPSHOT`
+  * Change `JARSPEC_VERSION` env variable in `.travis.yml` to match
   * Change site links in readme from `x.y.0` to `x.(y+1).0-SNAPSHOT`
 * Commit and push master as normal
