@@ -8,7 +8,15 @@ I wanted to have the same benefits when writing tests on Java projects.
 
 ## Scope
 
-The intent is to keep this library very small. It relies on JUnit for execution and reporting/tooling, and does not attempt to provide its own solution for assertions or test doubles. Users of JarSpec are free to pick whichever libraries they prefer, using standard JUnit or Hamcrest assertions and matchers (which are included by default as a transitive dependency), and/or pulling in whatever other libraries they prefer to use (such as [Mockito](https://github.com/mockito/mockito) for test doubles).
+The intent is to keep this library very small, both by leveraging existing frameworks and providing an open mechanism for extensibility.
+
+### Building on other frameworks
+
+JarSpec relies on JUnit for execution and reporting/tooling, and does not attempt to provide its own solution for assertions or test doubles. Users of JarSpec are free to pick whichever libraries they prefer, using standard JUnit or Hamcrest assertions and matchers (which are included by default as a transitive dependency), and/or pulling in whatever other libraries they prefer to use (such as [Mockito](https://github.com/mockito/mockito) for test doubles).
+
+### Extensibility
+
+JarSpec supports the use of [mixins](Implementing-Specifications#mixins) for implementing new features without modifying the core library. This allows more esoteric use cases to be supported without cluttering the implementation of mainline features.
 
 ## Alternatives
 
