@@ -13,7 +13,7 @@ Assuming you're working against `x.y.0-SNAPSHOT`
     * You can specify which key to use by setting `default-key` in `~/.gnupg/gpg.conf`
   * `mvn clean deploy -P release`
 * Commit and tag the released code
-  * Commit and push master as normal, then:
+  * Commit and push master as normal
   * `git tag x.y.0`
   * `git push origin --tags`
 * Update working version
