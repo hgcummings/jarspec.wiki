@@ -3,7 +3,7 @@
   * [Concept](Implementing-Specifications#concept)
   * [Implementation](Implementing-Specifications#implementation)
     * [Mixins](Implementing-Specifications#mixins)
-  * [Selective execution(Implementing-Specifications#selective-execution)
+  * [Selective execution](Implementing-Specifications#selective-execution)
 * [Motivation for JarSpec](Motivation)
   * [Scope](Motivation#scope)
   * [Alternatives](Motivation#alternatives)
