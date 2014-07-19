@@ -20,4 +20,5 @@ Assuming you're working against `x.y.0-SNAPSHOT`
   * Change POM version from `x.y.0` to `x.(y+1).0-SNAPSHOT`
   * Change `JARSPEC_VERSION` env variable in `.travis.yml` to match
   * Change site links in readme from `x.y.0-SNAPSHOT` to `x.(y+1).0-SNAPSHOT`
+  * Update site links in wiki from `x.y.0` to `x.(y+1).0`
 * Commit and push master as normal
