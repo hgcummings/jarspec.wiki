@@ -1,10 +1,11 @@
-Assuming you're working against x.y.0-SNAPSHOT
+Assuming you're working against `x.y.0-SNAPSHOT`
 
-* Commit all changes
+* Commit and push master as normal
+* Verify that the build is passing on the CI server
 * Update working version to release version:
-  * Change POM version from x.y.0-SNAPSHOT to x.y.0
-  * Change JARSPEC_VERSION env variable in .travis.yml from x.y.0-SNAPSHOT to x.y.0
-  * Change release version in Readme from x.(y-1).0 to x.y.0
+  * Change POM version from `x.y.0-SNAPSHOT` to `x.y.0`
+  * Change `JARSPEC_VERSION` env variable in `.travis.yml` from `x.y.0-SNAPSHOT` to `x.y.0`
+  * Change release version in readme from `x.(y-1).0` to `x.y.0`
 * Perform the release
   * Make sure you have suitable OSSRH credentials in your maven settings
   * Make sure `gpg --list-keys` includes a suitable key pair
@@ -12,7 +13,11 @@ Assuming you're working against x.y.0-SNAPSHOT
     * You can specify which key to use by setting `default-key` in `~/.gnupg/gpg.conf`
   * `mvn clean deploy -P release`
 * Commit and tag the released code
+  * Commit and push master as normal, then:
+  * `git tag x.y.0`
+  * `git push origin --tags`
 * Update working version
-  * Change POM version from x.y.0 to x.(y+1).0-SNAPSHOT
-  * Change JARSPEC_VERSION env variable in .travis.yml from x.y.0 to x.(y+1).0-SNAPSHOT
-  * Change site links in readme from x.y.0 to x.(y+1).0-SNAPSHOT
+  * Change POM version from `x.y.0` to `x.(y+1).0-SNAPSHOT`
+  * Change `JARSPEC_VERSION` env variable in `.travis.yml` from `x.y.0` to `x.(y+1).0-SNAPSHOT`
+  * Change site links in readme from `x.y.0` to `x.(y+1).0-SNAPSHOT`
+* Commit and push master as normal
