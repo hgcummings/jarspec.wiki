@@ -82,7 +82,7 @@ You can tell JUnit to skip an entire spec by adding a standard JUnit `@Ignore` a
 
 See [the SkippedTestSpec fixture](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/SkippedTestSpec.java) for examples of all of these.
 
-### Running a single specification or parts of a specification exclusively
+### Running a single specification or parts of a spec exclusively
 
 You can run a single specification in the usual ways that JUnit allows you to run a single test class (by providing its fully-qualified name as a command-line argument, or by selecting it your IDE's JUnit runner).
 
