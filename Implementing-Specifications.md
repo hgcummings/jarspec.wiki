@@ -46,8 +46,8 @@ This node may contain one or more statements:
 ```java
     ...
         return describe("Documentation example", () -> by(
-            it("should demonstrate Statement nodes", () -> assertTrue(true)),
-            it("should demonstrate multiple Statement nodes", () -> assertTrue(true))
+            it("demonstrates Statement nodes", () -> assertTrue(true)),
+            it("demonstrates multiple Statement nodes", () -> assertTrue(true))
         ));
     ...
 ```
@@ -57,10 +57,10 @@ The `by` call is optional for units containing a single child. Also, units may c
 ```java
     ...
         return describe("Documentation example", () -> by(
-            it("should demonstrate Statement nodes", () -> assertTrue(true)),
-            it("should demonstrate multiple Statement nodes", () -> assertTrue(true)),
+            it("demonstrates Statement nodes", () -> assertTrue(true)),
+            it("demonstrates multiple Statement nodes", () -> assertTrue(true)),
             describe("nested unit", () ->
-                it("should demonstrate single-statement case", () -> assertTrue(true))
+                it("demonstrates single-statement case", () -> assertTrue(true))
             )
         ));
     ...
