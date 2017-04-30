@@ -87,3 +87,5 @@ See [the SkippedTestSpec fixture](https://github.com/hgcummings/jarspec/blob/mas
 You can run a single specification in the usual ways that JUnit allows you to run a single test class (by providing its fully-qualified name as a command-line argument, or by selecting it your IDE's JUnit runner).
 
 You can also exercise individual tests or units within specification by calling `.only()` on the value returned by `it()` or `describe()`. If you call `only()` on multiple parts of a specification then they will all run. Other tests in the same specification will appear as ignored in the JUnit test results. Other specifications will not be affected.
+
+See [the SelectiveTestExecutionSpec fixture](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/SelectiveTestExecutionSpec.java) and the [the SelectiveDescribeExecutionSpec fixture](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/SelectiveDescribeExecutionSpec.java) for examples.
