@@ -66,11 +66,18 @@ The `by` call is optional for units containing a single child. Also, units may c
     ...
 ```
 
-For details of the `describe` and `it` methods, see the [API Docs for the Specification interface](http://hgc.io/jarspec/0.2.0/apidocs/io/hgc/jarspec/Specification.html)
+For details of the `describe` and `it` methods, see the [API Docs for the Specification interface](http://hgc.io/jarspec/1.0.0/apidocs/io/hgc/jarspec/Specification.html)
+
+### Shared state
+
+The `withReset()` method allows you to reset shared state between tests. For more details, see [Test Isolation](https://github.com/hgcummings/jarspec/wiki/Sequence-of-Execution#test-isolation)
 
 ### Mixins
 
-Mixins may provide additional convenience methods for writing statements that represent common patterns of behaviour. See the [ExceptionSpec fixture](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/ExceptionSpec.java) for an example. Version 0.3.0 will make it possible to define your own mixins (without having to fork the source code).
+Mixins may provide additional convenience methods for writing statements that represent common patterns of behaviour. To write your own mixin, you just need to create a new interface with a default method. The following mixins come with the framework:
+
+* ExceptionBehaviour, for making statements about exception behaviour. See the [ExceptionSpec fixture](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/ExceptionSpec.java) for a usage example.
+* AsynchronousBehaviour, for making statements about asynchronous behaviour. See the [async fixtures](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/async) for usage examples.
 
 ## Selective execution
 
