@@ -99,6 +99,8 @@ The only issue is that, since JarSpec tests are created dynamically, there will 
 
 ### Test Isolation
 
-Since the class is not recreated for each test, then member fields are shared between all tests in the class. Furthermore, any local variables declared in the `root()` implementation or in any describe blocks are available to all tests that they contain. The compiler will ensure that such variables cannot be redefined by tests, since variables captured by lambda scopes must be treated as final. However, if these variables contain objects that are themselves mutable, then it's possible for tests to interfere with one another.
+Since the class is not recreated for each test, then member fields are shared between all tests in the class. Furthermore, any local variables declared in the `root()` implementation or in any `describe` blocks are available to all tests that they contain. The compiler will ensure that such variables cannot be redefined by tests, since variables captured by lambda scopes must be treated as final. However, if these variables contain objects that are themselves mutable, then it's possible for tests to interfere with one another.
 
 To avoid any unexpected side-effects between tests, it is best to design objects to be immutable, or at least severely limit the scope of mutable objects. Fortunately, these are good rules for software development in general, not just for working with JarSpec!
+
+If you really need shared state, perhaps because you have some stub object that's expensive to recreate for each test (e.g. an in-process webserver or database), you can use the `.withReset()` method to define a reset behaviour before each test within the context. You should normally call this at the same level that you specify the shared state. See [SharedStateSpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/SharedStateSpec.java) for an example.
