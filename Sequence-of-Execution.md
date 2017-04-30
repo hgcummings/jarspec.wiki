@@ -18,8 +18,8 @@ public class JUnitTest {
 
     @BeforeClass public static void beforeClass() { System.out.println("beforeClass"); }
     @Before public void before() { System.out.println("  before"); }
-    @Test public void test1() { System.out.println("    test1"); }
-    @Test public void test2() { System.out.println("    test2"); }
+    @Test public void test1() { System.out.println("    test1 execution"); }
+    @Test public void test2() { System.out.println("    test2 execution"); }
     @After public void after() { System.out.println("  after"); }
     @AfterClass public static void afterClass() { System.out.println("afterClass"); }
 }
@@ -31,11 +31,11 @@ The above class produces the following output:
 beforeClass
   constructor
   before
-    test1
+    test1 execution
   after
   constructor
   before
-    test2
+    test2 execution
   after
 afterClass
 ```
@@ -49,17 +49,23 @@ public class JarSpecSpec implements Specification {
 
     @Override
     public SpecificationNode root() {
-        System.out.println("root");
-        return describe("Major unit", () -> {
-            System.out.println("Major unit");
-            return by(
-                it("Top-level statement", () -> System.out.println("Top-level statement")),
-                describe("Minor unit", () -> {
-                    System.out.println("Minor unit");
-                    return it("Nested statement", () -> System.out.println("Nested statement"));
-                })
+        System.out.println("root initialisation");
+        return describe("major unit", () -> {
+            System.out.println("Major unit initialisation");
+            return byAllOf(
+                    it("has a top-level statement", () ->
+                            System.out.println("  Top-level statement execution")),
+                    describe("nested minor unit", () -> {
+                        System.out.println("  Minor unit initialisation");
+                        return byAllOf(
+                                it("has a nested statement", () ->
+                                        System.out.println("    First nested statement execution")),
+                                it("has another nested statement", () ->
+                                        System.out.println("    Second nested statement execution"))
+                        );
+                    }).withReset(() -> System.out.println("  nested reset"))
             );
-        });
+        }).withReset(() -> System.out.println("top-level reset"));
     }
 }
 ```
@@ -68,11 +74,17 @@ The above class produces the following output:
 
 ```
 constructor
-root
-Major unit
-Minor unit
-Top-level statement
-Nested statement
+root initialisation
+Major unit initialisation
+  Minor unit initialisation
+top-level reset
+  Top-level statement execution
+top-level reset
+  nested reset
+    First nested statement execution
+top-level reset
+  nested reset
+    Second nested statement execution
 ```
 
 The constructor (and `root` method) are only invoked once, then all the `describe` blocks are invoked, and finally all of the statement tests.
