@@ -11,4 +11,4 @@
   * [Implications](Sequence-of-Execution#implications)
     * [Setup and teardown](Sequence-of-Execution#setup-and-teardown-beforeafter-methods)
     * [Error behaviour](Sequence-of-Execution#error-behaviour)
-    * [Test Isolation](Sequence-of-Execution#test-isolation)
+    * [Test isolation](Sequence-of-Execution#test-isolation)
