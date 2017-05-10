@@ -88,13 +88,11 @@ The constructor (and `root` method) are only invoked once, then all the `describ
 
 ### Setup and teardown (before/after methods)
 
-JarSpec does not have a direct equivalent of JUnit's Before/After annotations (or RSpec's before/after hooks or Jasmine and Mocha's before/after functions). However, it does have full support for JUnit TestRules:
+JarSpec does not have a direct equivalent of JUnit's Before/After annotations (or RSpec's before/after hooks or Jasmine and Mocha's before/after functions). However, it does have full support for JUnit TestRules, which are the recommended approach within JUnit itself, as per [the JUnit Java documentation](http://junit.org/junit4/javadoc/4.12/org/junit/rules/TestRule.html):
 
 > [TestRule](http://junit.org/junit4/javadoc/4.12/org/junit/rules/TestRule.html)s can do everything that could be done previously with methods annotated with [Before](http://junit.org/junit4/javadoc/4.12/org/junit/Before.html), [After](http://junit.org/junit4/javadoc/4.12/org/junit/After.html), [BeforeClass](http://junit.org/junit4/javadoc/4.12/org/junit/BeforeClass.html), or [AfterClass](http://junit.org/junit4/javadoc/4.12/org/junit/AfterClass.html), but they are more powerful, and more easily shared between projects and classes.
 
-For more information on JUnit TestRules, see https://github.com/junit-team/junit4/wiki/rules
-
-For examples of using JUnit TestRules, see the [SharedStateSpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/SharedStateSpec.java) and [ExpensiveDependencySpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/rules/ExpensiveDependencySpec.java) fixtures, and the [ExceptionBehaviour](https://github.com/hgcummings/jarspec/blob/master/src/main/java/io/hgc/jarspec/mixins/ExceptionBehaviour.java) mixin.
+For more information on JUnit TestRules, see [https://github.com/junit-team/junit4/wiki/rules]. For examples of using JUnit TestRules with JarSpec, see the [SharedStateSpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/SharedStateSpec.java) and [ExpensiveDependencySpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/rules/ExpensiveDependencySpec.java) fixtures, and the [ExceptionBehaviour](https://github.com/hgcummings/jarspec/blob/master/src/main/java/io/hgc/jarspec/mixins/ExceptionBehaviour.java) mixin.
 
 ### Error behaviour
 
