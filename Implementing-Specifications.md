@@ -68,9 +68,9 @@ Units may contain a mix of statements and other nested units:
 
 For details of the `describe` and `it` methods, see the [API Docs for the Specification interface](http://hgc.io/jarspec/1.0.0/apidocs/io/hgc/jarspec/Specification.html)
 
-### Shared state
+### Rules
 
-The `withReset()` method allows you to reset shared state between tests. For more details, see [Test Isolation](https://github.com/hgcummings/jarspec/wiki/Sequence-of-Execution#test-isolation)
+JUnit test rules allow you to add extra behaviour around tests, e.g. for managing shared state. For more details, see [Setup and Teardown](https://github.com/hgcummings/jarspec/wiki/Sequence-of-Execution#setup-and-teardown-beforeafter-methods)
 
 ### Mixins
 
