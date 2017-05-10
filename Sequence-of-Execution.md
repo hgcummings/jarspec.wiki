@@ -86,6 +86,16 @@ The constructor (and `root` method) are only invoked once, then all the `describ
 
 ## Implications
 
+### Setup and teardown (before/after methods)
+
+JarSpec does not have a direct equivalent of JUnit's Before/After annotations (or RSpec's before/after hooks or Jasmine and Mocha's before/after functions). However, it does have full support for JUnit TestRules:
+
+> [TestRule](http://junit.org/junit4/javadoc/4.12/org/junit/rules/TestRule.html)s can do everything that could be done previously with methods annotated with [Before](http://junit.org/junit4/javadoc/4.12/org/junit/Before.html), [After](http://junit.org/junit4/javadoc/4.12/org/junit/After.html), [BeforeClass](http://junit.org/junit4/javadoc/4.12/org/junit/BeforeClass.html), or [AfterClass](http://junit.org/junit4/javadoc/4.12/org/junit/AfterClass.html), but they are more powerful, and more easily shared between projects and classes.
+
+For more information on JUnit TestRules, see https://github.com/junit-team/junit4/wiki/rules
+
+For examples of using JUnit TestRules, see the [SharedStateSpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/SharedStateSpec.java) and [ExpensiveDependencySpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/rules/ExpensiveDependencySpec.java) fixtures, and the [ExceptionBehaviour](https://github.com/hgcummings/jarspec/blob/master/src/main/java/io/hgc/jarspec/mixins/ExceptionBehaviour.java) mixin.
+
 ### Error behaviour
 
 Errors generally only affect their immediate scope, including its children: If the test for an individual statement throws an exception, then that statement is reported as a failing test. If an exception is thrown within a describe block but outside of a statement test, then a single failure is reported for the whole unit, and the tests within that unit will not run, but other units in the same specification will run as normal. If the class constructor or root method throws an exception, then the entire class is marked as a failure (as with JUnit).
@@ -98,4 +108,4 @@ Since the class is not recreated for each test, then member fields are shared be
 
 To avoid any unexpected side-effects between tests, it is best to design objects to be immutable, or at least severely limit the scope of mutable objects. Fortunately, these are good rules for software development in general, not just for working with JarSpec!
 
-If you really need shared state, perhaps because you have some stub object that's expensive to recreate for each test (e.g. an in-process webserver or database), you can use the `.withReset()` method to define a reset behaviour before each test within the context. You should normally call this at the same level that you specify the shared state. See [SharedStateSpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/SharedStateSpec.java) for an example.
+If you really need to use shared state, perhaps because you have some stub object that's expensive to recreate for each test (e.g. an in-process webserver or database), you can still isolate your tests using JUnit TestRules (see above).
