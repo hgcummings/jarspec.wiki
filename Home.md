@@ -12,4 +12,4 @@
   * [Implications](Sequence-of-Execution#implications)
     * [Error behaviour](Sequence-of-Execution#error-behaviour)
     * [Test Isolation](Sequence-of-Execution#test-isolation)
-* [API Documentation (Javadoc)](http://hgc.io/jarspec/0.2.0/apidocs/index.html)
+* [API Documentation (Javadoc)](http://hgc.io/jarspec/2.0.0/apidocs/index.html)
