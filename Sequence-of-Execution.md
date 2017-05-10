@@ -63,9 +63,9 @@ public class JarSpecSpec implements Specification {
                         it("has another nested statement", () ->
                             System.out.println("    Second nested statement execution"))
                     );
-                }).withReset(() -> System.out.println("  Nested reset"))
+                })
             );
-        }).withReset(() -> System.out.println("Top-level reset"));
+        });
     }
 }
 ```
@@ -77,13 +77,8 @@ constructor
 root initialisation
 Major unit initialisation
   Minor unit initialisation
-top-level reset
   Top-level statement execution
-top-level reset
-  nested reset
     First nested statement execution
-top-level reset
-  nested reset
     Second nested statement execution
 ```
 
