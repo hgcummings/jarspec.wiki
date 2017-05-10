@@ -10,6 +10,7 @@
 * [Sequence of Execution](Sequence-of-Execution)
   * [Comparison with JUnit](Sequence-of-Execution#comparison-with-junit)
   * [Implications](Sequence-of-Execution#implications)
+    * [Setup and teardown](Sequence-of-Execution#setup-and-teardown-beforeafter-methods)
     * [Error behaviour](Sequence-of-Execution#error-behaviour)
     * [Test Isolation](Sequence-of-Execution#test-isolation)
 * [API Documentation (Javadoc)](http://hgc.io/jarspec/2.0.0/apidocs/index.html)
