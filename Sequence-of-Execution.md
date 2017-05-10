@@ -100,7 +100,7 @@ Errors generally only affect their immediate scope, including its children: If t
 
 The only point to be aware of is that, since JarSpec tests are created dynamically, there will be no failure recorded for tests that were never reached due to errors in their containing unit.
 
-### Test Isolation
+### Test isolation
 
 Since the class is not recreated for each test, then member fields are shared between all tests in the class. Furthermore, any local variables declared in the `root()` implementation or in any `describe` blocks are available to all tests that they contain. The compiler will ensure that such variables cannot be redefined by tests, since variables captured by lambda scopes must be treated as final. However, if these variables contain objects that are themselves mutable, then it's possible for tests to interfere with one another.
 
