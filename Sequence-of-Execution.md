@@ -88,11 +88,73 @@ The constructor (and `root` method) are only invoked once, then all the `describ
 
 ### Setup and teardown (before/after methods)
 
-JarSpec does not have a direct equivalent of JUnit's Before/After annotations (or RSpec's before/after hooks or Jasmine and Mocha's before/after functions). However, it does have full support for JUnit TestRules, which are the recommended approach within JUnit itself, as per [the JUnit Java documentation](http://junit.org/junit4/javadoc/4.12/org/junit/rules/TestRule.html):
+JarSpec does not have a direct equivalent of JUnit's `Before`/`After` annotations (or RSpec's `before`/`after` hooks or Jasmine and Mocha's `before`/`after` functions). However, it does have full support for JUnit Rules, which are the recommended approach within JUnit itself, as per [the JUnit Java documentation](http://junit.org/junit4/javadoc/4.12/org/junit/rules/TestRule.html):
 
 > [TestRule](http://junit.org/junit4/javadoc/4.12/org/junit/rules/TestRule.html)s can do everything that could be done previously with methods annotated with [Before](http://junit.org/junit4/javadoc/4.12/org/junit/Before.html), [After](http://junit.org/junit4/javadoc/4.12/org/junit/After.html), [BeforeClass](http://junit.org/junit4/javadoc/4.12/org/junit/BeforeClass.html), or [AfterClass](http://junit.org/junit4/javadoc/4.12/org/junit/AfterClass.html), but they are more powerful, and more easily shared between projects and classes.
 
-For more information on JUnit TestRules, see [the Rules page in the JUnit wiki](https://github.com/junit-team/junit4/wiki/rules). For examples of using JUnit TestRules with JarSpec, see the [SharedStateSpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/SharedStateSpec.java) and [ExpensiveDependencySpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/rules/ExpensiveDependencySpec.java) fixtures, and the [ExceptionBehaviour](https://github.com/hgcummings/jarspec/blob/master/src/main/java/io/hgc/jarspec/mixins/ExceptionBehaviour.java) mixin.
+For more information on JUnit Rules, see [the Rules page in the JUnit wiki](https://github.com/junit-team/junit4/wiki/rules). For examples of using JUnit Rules with JarSpec, see the [SharedStateSpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/SharedStateSpec.java) and [ExpensiveDependencySpec](https://github.com/hgcummings/jarspec/blob/master/src/test/java/io/hgc/jarspec/fixtures/rules/ExpensiveDependencySpec.java) fixtures, and the [ExceptionBehaviour](https://github.com/hgcummings/jarspec/blob/master/src/main/java/io/hgc/jarspec/mixins/ExceptionBehaviour.java) mixin.
+
+The `withRule` method applies a rule to all tests within a unit. The `withBlockRule` method applies a rule to the unit itself (and not individually to its descendants). The execution order of rules is as follows: Rules on outer blocks are always applied around rules on inner blocks. For a given block, rules are specified outermost-first, and block-level rules are always applied around other rules. Consider the following specification and output:
+
+```
+@RunWith(JarSpecJUnitRunner.class)
+public class RulesSpec implements Specification {
+    @Override
+    public SpecificationNode root() {
+        return describe("major unit",
+            it("has a top-level statement", () ->
+                System.out.println("  Top-level statement execution")),
+            describe("nested minor unit",
+                it("has a nested statement", () ->
+                    System.out.println("    First nested statement execution")
+                ).withRule(log("    Individual test rule")),
+                it("has another nested statement",
+                    () -> System.out.println("    Second nested statement execution"))
+            ).withRule(log("  First nested rule"))
+            .withRule(log("  Second nested rule"))
+            .withBlockRule(log("  Nested block rule"))
+        ).withRule(log("First top-level rule"))
+        .withRule(log("Second top-level rule"))
+        .withBlockRule(log("Top-level block rule"));
+    }
+
+    private static TestRule log(String name) {
+        return new LoggingRule(name);
+    }
+}
+```
+
+```
+Top-level block rule before()
+First top-level rule before()
+Second top-level rule before()
+  Top-level statement execution
+Second top-level rule after()
+First top-level rule after()
+  Nested block rule before()
+First top-level rule before()
+Second top-level rule before()
+  First nested rule before()
+  Second nested rule before()
+    Individual test rule before()
+    First nested statement execution
+    Individual test rule after()
+  Second nested rule after()
+  First nested rule after()
+Second top-level rule after()
+First top-level rule after()
+First top-level rule before()
+Second top-level rule before()
+  First nested rule before()
+  Second nested rule before()
+    Second nested statement execution
+  Second nested rule after()
+  First nested rule after()
+Second top-level rule after()
+First top-level rule after()
+  Nested block rule after()
+Top-level block rule after()
+```
 
 ### Error behaviour
 
